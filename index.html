@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sérgio Barbearia | Cortes e degradê em Santana do Mundaú – AL</title>
+<meta name="claude:search" content="Site de uma página de uma barbearia de bairro, escuro com dourado e fotos reais dos cortes. O visitante vê se está aberto, escolhe os serviços com preço, o dia e um horário de 40 minutos, e envia o pedido pronto pelo WhatsApp. Tem tabela de valores, galeria, motivos para experimentar, mapa e perguntas rápidas. Parecido com uma landing page de agendamento de barbearia.">
+<meta name="description" content="Sérgio Barbearia em Santana do Mundaú – AL: degradê navalhado, corte social, corte na tesoura, barba, sobrancelha e listras. Veja os preços, escolha seu horário e marque pelo WhatsApp.">
+<meta name="theme-color" content="#120C0B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sérgio Barbearia | Santana do Mundaú – AL">
+<meta property="og:description" content="Degradê navalhado, desenho e corte social. Veja os preços e marque seu horário pelo WhatsApp.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Oswald:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="preload" as="image" href="fotos/freestyle.webp" type="image/webp">
+
+<!-- Dados para o Google (SEO local). Se mudar endereço, horário ou preços, atualize aqui também. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  "name": "Sérgio Barbearia",
+  "slogan": "Todo dia é dia de dar um trato no visual!",
+  "image": "logo.webp",
+  "telephone": "+55 82 98119-1713",
+  "priceRange": "R$ 3,00 – R$ 25,00",
+  "currenciesAccepted": "BRL",
+  "foundingDate": "2021-03-04",
+  "founder": { "@type": "Person", "name": "Sérgio Silva", "sameAs": "https://www.instagram.com/sergioo_barbeiro/" },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Residencial Jussara, Quadra 31, nº 16",
+    "addressLocality": "Santana do Mundaú",
+    "addressRegion": "AL",
+    "addressCountry": "BR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -9.1843531, "longitude": -36.2200901 },
+  "hasMap": "https://maps.app.goo.gl/eEpSFtQ8Jz7a9VWG6",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "08:00",
+    "closes": "19:00"
+  }],
+  "sameAs": ["https://www.instagram.com/sergio_barbeariaa/"]
+}
+</script>
+
+<style>
+:root{
+  color-scheme:dark;
+  --preto:#120C0B; --cafe:#1E1513; --cafe2:#2A1D1A;
+  --ouro1:#F5D21A; --ouro2:#E8930C;
+  --ouro:linear-gradient(100deg,var(--ouro1),var(--ouro2));
+  --branco:#F4EEEA; --suave:#C9BEB8; --linha:rgba(244,238,234,.18);
+  --titulo:"Abril Fatface","Playfair Display",Georgia,serif;
+  --caixa:"Oswald","Arial Narrow",sans-serif;
+  --texto:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lado:clamp(20px,4.5vw,72px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--branco);font:17px/1.55 var(--texto);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h2{font:400 clamp(34px,6.4vw,64px)/1.04 var(--titulo);text-wrap:balance}
+.ouro{background:var(--ouro);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faixa{padding:clamp(72px,10vw,140px) var(--lado)}
+.miolo{max-width:1240px;margin:0 auto}
+.lead{color:var(--suave);font-size:clamp(17px,1.4vw,19px);max-width:36em;margin-top:18px}
+:focus-visible{outline:3px solid var(--ouro1);outline-offset:3px;border-radius:4px}
+.icone{width:24px;height:24px;flex:none;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.foto{position:relative;margin:0;background:var(--cafe2);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--caixa);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .16s ease-out,background-color .16s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn-ouro{background:var(--ouro);color:var(--preto)}
+.btn-linha{color:var(--branco);border:1.5px solid var(--branco);background:transparent}
+@media(hover:hover){.btn-ouro:hover{filter:brightness(1.06)}.btn-linha:hover{background:rgba(244,238,234,.08)}}
+
+/* ---------- 1. Abertura ---------- */
+.abre{position:relative;display:grid;gap:clamp(20px,2.4vw,36px);padding:20px var(--lado) clamp(56px,7vw,96px);
+  grid-template-columns:minmax(0,5fr) minmax(0,2.2fr) minmax(0,4.6fr);
+  grid-template-areas:"menu menu menu" "texto mini foto";align-items:end;
+  background:radial-gradient(70% 60% at 85% 30%,rgba(232,147,12,.16),transparent 70%),linear-gradient(180deg,var(--preto),var(--cafe))}
+.menu{grid-area:menu;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.menu .casa{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 15px/1.1 var(--caixa);letter-spacing:.3em;text-transform:uppercase}
+.menu .casa img{width:64px;height:64px;border-radius:50%}
+.menu nav{display:flex;gap:4px 24px;flex-wrap:wrap;font:500 16px/1 var(--texto)}
+.menu nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--suave)}
+.menu nav a:hover{color:var(--branco)}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--linha);font:500 15px/1.2 var(--texto);margin-bottom:28px}
+.status i{width:9px;height:9px;border-radius:50%;background:#8a7d77;flex:none}
+.status.aberto i{background:#3ddc84}
+.abre .texto{grid-area:texto;align-self:center;padding-top:clamp(24px,5vw,80px)}
+.abre h1{font:400 clamp(68px,7.6vw,112px)/.98 var(--titulo);letter-spacing:-.005em}
+.abre h1 small{display:block;font:500 clamp(15px,1.3vw,19px)/1 var(--caixa);letter-spacing:.42em;text-transform:uppercase;color:var(--branco);margin-top:14px}
+.abre .lead{margin-top:24px;max-width:30em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.acoes .btn{flex:1 1 auto;white-space:nowrap}
+.abre .principal{grid-area:foto;margin:0;justify-self:end;width:100%;max-width:520px}
+.abre .principal .foto{aspect-ratio:476/640;border:1px solid var(--branco);border-radius:4px;box-shadow:0 40px 80px -30px #000}
+.legenda{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--suave)}
+.abre .mini{grid-area:mini;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:center}
+.abre .mini a{display:block;text-decoration:none}
+.abre .mini .foto{aspect-ratio:3/4;border:1px solid var(--linha);border-radius:3px}
+.abre .mini a:nth-child(even){translate:0 22%}
+.abre .mini span{display:block;font-size:13px;color:var(--suave);margin-top:6px}
+@media(max-width:860px){
+  .abre{grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "texto" "foto" "mini";padding-bottom:64px}
+  .menu nav a+a{display:none}
+  .abre .texto{padding-top:28px}
+  .abre .principal{justify-self:stretch;max-width:none;margin-inline-end:calc(-1 * var(--lado))}
+  .abre .principal .foto{border-right:0;border-radius:4px 0 0 4px;aspect-ratio:4/5}
+  .abre .principal .legenda{padding-inline-end:var(--lado)}
+  .abre .mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .abre .mini a:nth-child(even){translate:none}
+}
+
+/* ---------- 2. Primeira vez ---------- */
+.primeira{background:var(--branco);color:var(--preto)}
+.primeira .lead{color:#4a3c37}
+.primeira .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:start}
+.motivos{list-style:none;padding:0;margin:0;display:grid}
+.motivos li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid rgba(18,12,11,.16)}
+.motivos li:last-child{border-bottom:1px solid rgba(18,12,11,.16)}
+.motivos b{font:400 clamp(30px,3.4vw,44px)/1 var(--titulo);color:var(--preto)}
+.motivos b em{font-style:normal;font-size:.5em;display:block;font-family:var(--caixa);letter-spacing:.04em;margin-top:6px;color:#6b5a53}
+.motivos h3{font:600 19px/1.25 var(--texto);margin-bottom:6px}
+.motivos p{color:#4a3c37;font-size:16px}
+@media(max-width:860px){.primeira .grade{grid-template-columns:minmax(0,1fr)}.motivos li{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* ---------- 3. Trabalhos ---------- */
+.trabalhos .topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,4vw,56px)}
+.mosaico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);align-items:start}
+.mosaico figure{margin:0}
+.mosaico .foto{aspect-ratio:3/4;border-radius:3px}
+.mosaico figcaption{font-size:14px;color:var(--suave);margin-top:8px}
+.mosaico figure:nth-child(1){grid-column:1/6;grid-row:span 2}
+.mosaico figure:nth-child(2){grid-column:6/9}
+.mosaico figure:nth-child(3){grid-column:9/13;margin-top:12%}
+.mosaico figure:nth-child(4){grid-column:6/9}
+.mosaico figure:nth-child(5){grid-column:9/13}
+.mosaico figure:nth-child(6){grid-column:2/5;margin-top:8%}
+.mosaico figure:nth-child(7){grid-column:5/9;margin-top:8%}
+.mosaico figure:nth-child(8){grid-column:9/12;margin-top:20%}
+@media(max-width:760px){
+  .mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mosaico figure:nth-child(n){grid-column:auto;grid-row:auto;margin-top:0}
+  .mosaico figure:nth-child(1){grid-column:1/-1}
+  .mosaico figure:nth-child(1) .foto{aspect-ratio:4/5}
+}
+.aviso{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--suave)}
+
+/* ---------- 4. Valores + agenda ---------- */
+.marcar{background:var(--cafe);border-block:1px solid var(--linha)}
+.marcar .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start;margin-top:clamp(32px,4vw,56px)}
+@media(max-width:960px){.marcar .grade{grid-template-columns:minmax(0,1fr)}}
+.passo{display:flex;align-items:center;gap:12px;font:600 15px/1.2 var(--caixa);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.passo b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ouro);color:var(--preto);font-size:14px;letter-spacing:0;flex:none}
+.passo span{font:400 14px/1.3 var(--texto);letter-spacing:0;text-transform:none;color:var(--suave)}
+.valores{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.valores li{border-bottom:1px solid var(--linha)}
+.serv{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:60px;padding:12px 6px;background:none;border:0;color:var(--branco);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.serv .caixa{width:24px;height:24px;border:1.5px solid var(--suave);border-radius:6px;display:grid;place-items:center}
+.serv .caixa svg{width:16px;height:16px;stroke:var(--preto);stroke-width:3;fill:none;opacity:0}
+.serv .nome{font:500 17px/1.3 var(--texto)}
+.serv .preco{font:600 18px/1 var(--caixa);letter-spacing:.02em;white-space:nowrap;text-align:right}
+.serv .preco small{display:block;font:400 12px/1.2 var(--texto);color:var(--suave);letter-spacing:0;margin-bottom:3px}
+.serv[aria-pressed=true] .caixa{background:var(--ouro);border-color:transparent}
+.serv[aria-pressed=true] .caixa svg{opacity:1}
+.serv[aria-pressed=true] .preco{color:var(--ouro1)}
+@media(hover:hover){.serv:hover{background:rgba(244,238,234,.04)}}
+.obs{font-size:14px;color:var(--suave);margin-top:12px}
+.dias{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px 22px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.dia{flex:none;scroll-snap-align:start;width:80px;min-height:88px;border-radius:14px;border:1.5px solid var(--linha);background:var(--preto);color:var(--branco);display:grid;place-items:center;align-content:center;gap:3px;padding:8px 4px;cursor:pointer;font:inherit;text-align:center;touch-action:manipulation}
+.dia small{font:500 13px/1 var(--texto);color:var(--suave)}
+.dia strong{font:400 28px/1 var(--titulo)}
+.dia span{font-size:12px;line-height:1.15;color:var(--suave)}
+.dia[aria-pressed=true]{background:var(--ouro);border-color:transparent;color:var(--preto)}
+.dia[aria-pressed=true] :is(small,span){color:var(--preto)}
+.dia:disabled{cursor:not-allowed;opacity:.5;border-style:dashed}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-bottom:8px}
+.hora{min-height:50px;border-radius:12px;border:1.5px solid var(--linha);background:transparent;color:var(--branco);font:500 18px/1 var(--caixa);letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+.hora[aria-pressed=true]{background:var(--ouro);color:var(--preto);border-color:transparent}
+.hora:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+@media(hover:hover){.hora:hover:not(:disabled){border-color:var(--ouro1)}}
+.vazio{grid-column:1/-1;padding:20px;border:1px dashed var(--linha);border-radius:12px;color:var(--suave);text-align:center}
+.pedido{margin-top:28px;padding:22px;border-radius:18px;background:var(--preto);border:1px solid var(--linha)}
+.pedido dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 18px;font-size:16px}
+.pedido dt{color:var(--suave)}
+.pedido dd{margin:0;font-weight:500}
+.pedido .total{font:600 20px/1.2 var(--caixa);letter-spacing:.02em}
+.pedido .btn{width:100%}
+.pedido .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.pedido .falta{font-size:14px;color:var(--suave);margin-top:10px;text-align:center}
+
+/* ---------- 5. Como funciona ---------- */
+.passos{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.passos li{padding:0 clamp(16px,2.4vw,36px) 0 0;position:relative}
+.passos li+li{padding-left:clamp(16px,2.4vw,36px);border-left:1px solid var(--linha)}
+.passos b{display:block;font:400 clamp(44px,5vw,72px)/1 var(--titulo);margin-bottom:14px}
+.passos h3{font:600 19px/1.3 var(--texto);margin-bottom:6px}
+.passos p{color:var(--suave);font-size:16px}
+@media(max-width:760px){.passos{grid-template-columns:minmax(0,1fr);gap:28px}.passos li,.passos li+li{padding:0 0 0 20px;border-left:1px solid var(--linha)}}
+
+/* ---------- 6. Tempo (mudança de escala) ---------- */
+.tempo{background:var(--ouro);color:var(--preto);overflow:hidden}
+.tempo .miolo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.tempo .grande{font:400 clamp(120px,24vw,340px)/.8 var(--titulo);letter-spacing:-.02em}
+.tempo .grande small{display:block;font:600 clamp(18px,2vw,26px)/1 var(--caixa);letter-spacing:.3em;text-transform:uppercase;margin-top:18px}
+.tempo h2{font-size:clamp(28px,3.6vw,46px)}
+.tempo p{font-size:18px;max-width:30em;margin-top:14px;color:#2a1d1a}
+@media(max-width:760px){.tempo .miolo{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 7. Sobre ---------- */
+.sobre .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.sobre .foto{aspect-ratio:606/755;border-radius:3px}
+.sobre .lead strong{color:var(--branco);font-weight:600}
+.fatos{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.fatos li{display:flex;align-items:center;gap:14px;font-size:16px}
+.fatos a{text-decoration-color:rgba(245,210,26,.6);text-underline-offset:3px}
+@media(max-width:860px){.sobre .grade{grid-template-columns:minmax(0,1fr)}.sobre figure{order:2}}
+
+/* ---------- 8. Onde fica ---------- */
+.local{background:var(--cafe);border-top:1px solid var(--linha)}
+.local .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+@media(max-width:860px){.local .grade{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;gap:24px;align-content:start}
+.info>div{display:flex;gap:14px}
+.info .icone{margin-top:3px;color:var(--ouro1)}
+.info h3{font:600 14px/1 var(--caixa);letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.info p{font-size:17px}
+.mapa{position:relative;min-height:340px;border-radius:16px;overflow:hidden;border:1px solid var(--linha);background:
+  repeating-linear-gradient(0deg,transparent 0 46px,rgba(244,238,234,.05) 46px 48px),
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(244,238,234,.05) 46px 48px),var(--preto)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa .carregar{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center}
+.mapa .carregar p{font-size:14px;color:var(--suave);max-width:28em}
+
+/* ---------- 9. Perguntas ---------- */
+.perguntas .lista{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--linha);max-width:880px}
+.perguntas details{border-bottom:1px solid var(--linha)}
+.perguntas summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font:600 18px/1.3 var(--texto)}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font:400 28px/1 var(--texto);color:var(--ouro1);flex:none;transition:transform .2s ease-out}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas details p{padding:0 0 20px;color:var(--suave);max-width:40em}
+
+/* ---------- Rodapé ---------- */
+footer{padding:56px var(--lado) 120px;border-top:1px solid var(--linha)}
+footer .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 48px;align-items:start}
+footer .marca{display:flex;align-items:center;gap:16px}
+footer .marca img{width:72px;height:72px;border-radius:50%}
+footer .marca p{font-size:15px;color:var(--suave)}
+footer .marca strong{display:block;color:var(--branco);font:400 22px/1.1 var(--titulo)}
+footer nav{display:grid;gap:2px}
+footer nav a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-size:16px}
+footer nav a:hover{color:var(--ouro1)}
+footer nav svg{width:20px;height:20px}
+footer .pe{flex-basis:100%;font-size:14px;color:var(--suave);border-top:1px solid var(--linha);padding-top:20px}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.45);text-decoration:none;transition:transform .16s ease-out}
+.zap:active{transform:scale(.94)}
+.zap svg{width:32px;height:32px}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pino" viewBox="0 0 32 32"><path d="M16 29s9-8.6 9-16a9 9 0 0 0-18 0c0 7.4 9 16 9 16z"/><circle cx="16" cy="13" r="3.2"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 4.7 11.6 11 14 6.3-2.4 11-7 11-14V7z"/><path d="m11 16 3.5 3.5L21 13"/></symbol>
+  <symbol id="i-tesoura" viewBox="0 0 32 32"><circle cx="8" cy="23" r="4"/><circle cx="8" cy="9" r="4"/><path d="M11.2 11.4 28 24M11.2 20.6 28 8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 13h24M10 3v6M22 3v6"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></symbol>
+</svg>
+
+<main>
+<!-- 1. ABERTURA -->
+<header class="abre" id="inicio">
+  <div class="menu">
+    <a class="casa" href="#inicio" rel="home" aria-label="Sérgio Barbearia, início"><img src="logo.webp" width="640" height="640" alt="Logo da Sérgio Barbearia"></a>
+    <nav aria-label="Seções">
+      <a href="#marcar">Preços e horários</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#local">Onde fica</a>
+    </nav>
+  </div>
+
+  <div class="texto">
+    <p class="status" id="status" role="status" aria-live="polite"><i></i><span>Seg. a sáb., 08:00 às 19:00</span></p>
+    <h1><span class="ouro">Sérgio</span> <small>Barbearia</small></h1>
+    <p class="lead">Degradê navalhado, desenho e corte social no Residencial Jussara, em Santana do Mundaú – AL. Escolha o serviço e o horário aqui e mande o pedido pronto pelo WhatsApp.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="#marcar"><svg class="icone" style="stroke-width:2"><use href="#i-cal"/></svg>Escolher horário</a>
+      <a class="btn btn-linha js-zap" href="https://wa.me/5582981191713" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="mini" aria-label="Mais trabalhos">
+    <a href="#trabalhos"><div class="foto"><img src="fotos/desenho2.webp" width="476" height="642" alt="Desenho feito na máquina na lateral da cabeça" loading="lazy" decoding="async"></div><span>Desenho</span></a>
+    <a href="#trabalhos"><div class="foto"><img src="fotos/mullet.webp" width="478" height="640" alt="Mullet cacheado com degradê" loading="lazy" decoding="async"></div><span>Mullet</span></a>
+    <a href="#trabalhos"><div class="foto"><img src="fotos/degrade.webp" width="478" height="640" alt="Degradê alto com dois riscos na lateral" loading="lazy" decoding="async"></div><span>Listras</span></a>
+    <a href="#trabalhos"><div class="foto"><img src="fotos/infantil.webp" width="478" height="640" alt="Menino com degradê e risco lateral" loading="lazy" decoding="async"></div><span>Infantil</span></a>
+  </div>
+
+  <figure class="principal">
+    <div class="foto"><img src="fotos/freestyle.webp" width="476" height="640" alt="Corte com desenho freestyle na lateral, feito na Sérgio Barbearia" fetchpriority="high"></div>
+    <figcaption class="legenda"><span>Freestyle na lateral</span><span>Feito aqui</span></figcaption>
+  </figure>
+</header>
+
+<!-- 2. PRIMEIRA VEZ -->
+<section class="primeira faixa" aria-labelledby="t-primeira">
+  <div class="miolo grade">
+    <div>
+      <h2 id="t-primeira">Vai trocar de barbeiro? Veja o que muda.</h2>
+      <p class="lead">Na primeira vez, mande no WhatsApp uma foto do corte que você quer. Assim vocês combinam o corte antes, e você já vê o preço aqui na página.</p>
+    </div>
+    <ul class="motivos">
+      <li><b>Seg–Sáb<em>08:00 às 19:00</em></b><div><h3>Hora marcada pelo WhatsApp</h3><p>Escolha o horário nesta página antes de sair de casa. Domingo a barbearia fica fechada.</p></div></li>
+      <li><b>R$ 25<em>navalhado</em></b><div><h3>Preço na tela, antes de sair de casa</h3><p>Todos os valores estão nesta página. Você marca os serviços e vê o total antes de mandar a mensagem.</p></div></li>
+      <li><b>R$ 3<em>listras, a partir de</em></b><div><h3>Desenho, risco e freestyle</h3><p>Listras e desenhos feitos na máquina, como os das fotos abaixo, todos de clientes da casa.</p></div></li>
+      <li><b>2021<em>desde março</em></b><div><h3>Barbearia do bairro</h3><p>Aberta por Sérgio Silva em 4 de março de 2021, no Residencial Jussara, em Santana do Mundaú.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. TRABALHOS -->
+<section class="trabalhos faixa" id="trabalhos" aria-labelledby="t-trab">
+  <div class="miolo">
+    <div class="topo">
+      <h2 id="t-trab">Cortes feitos na <span class="ouro">cadeira do Sérgio</span></h2>
+      <a class="btn btn-linha" href="https://www.instagram.com/sergio_barbeariaa/" target="_blank" rel="noopener"><svg class="icone"><use href="#i-insta"/></svg>Mais no Instagram</a>
+    </div>
+    <div class="mosaico" id="mosaico"></div>
+    <p class="aviso"><svg class="icone"><use href="#i-escudo"/></svg>Fotos publicadas com autorização dos clientes.</p>
+  </div>
+</section>
+
+<!-- 4. VALORES + AGENDA -->
+<section class="marcar faixa" id="marcar" aria-labelledby="t-marcar">
+  <div class="miolo">
+    <h2 id="t-marcar">Escolha o serviço e o <span class="ouro">horário</span></h2>
+    <p class="lead">Marque o que vai fazer, escolha o dia e a hora. O WhatsApp abre com tudo escrito, e a vaga fica garantida quando o Sérgio confirmar.</p>
+    <div class="grade">
+      <div>
+        <p class="passo"><b>1</b>Serviços <span>(pode marcar mais de um)</span></p>
+        <ul class="valores" id="valores"></ul>
+        <p class="obs">O valor das listras depende do desenho. Combine o preço final com o Sérgio.</p>
+      </div>
+      <div>
+        <p class="passo"><b>2</b>Dia</p>
+        <div class="dias" id="dias" role="group" aria-label="Escolha o dia"></div>
+        <p class="passo"><b>3</b>Horário <span>(40 minutos cada)</span></p>
+        <div class="horas" id="horas" role="group" aria-label="Escolha o horário"></div>
+        <div class="pedido" aria-live="polite">
+          <dl>
+            <dt>Serviços</dt><dd id="r-serv">Nenhum marcado</dd>
+            <dt>Quando</dt><dd id="r-quando">Escolha dia e horário</dd>
+            <dt>Total</dt><dd class="total" id="r-total">R$ 0,00</dd>
+          </dl>
+          <a class="btn btn-ouro" id="quero" href="https://wa.me/5582981191713" target="_blank" rel="noopener" aria-disabled="true"><svg><use href="#i-zap"/></svg>Quero esse horário</a>
+          <p class="falta" id="falta">Escolha um horário para continuar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMO FUNCIONA -->
+<section class="faixa" aria-labelledby="t-como">
+  <div class="miolo">
+    <h2 id="t-como">Como a marcação funciona</h2>
+    <ol class="passos">
+      <li><b class="ouro">1</b><h3>Você escolhe aqui</h3><p>Serviços, dia e horário. Nada é salvo neste site.</p></li>
+      <li><b class="ouro">2</b><h3>O WhatsApp abre pronto</h3><p>A mensagem já vem escrita. Confira e toque em enviar.</p></li>
+      <li><b class="ouro">3</b><h3>O Sérgio confirma</h3><p>Ele responde no WhatsApp. Se o horário já estiver ocupado, vocês combinam outro.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. TEMPO -->
+<section class="tempo faixa" aria-labelledby="t-tempo">
+  <div class="miolo">
+    <p class="grande" aria-hidden="true">40<small>minutos</small></p>
+    <div>
+      <h2 id="t-tempo">Um cliente por vez, sem correria.</h2>
+      <p>Entre um horário e outro são 40 minutos. Dá tempo de conversar sobre o corte, acertar o degradê e fazer o acabamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SOBRE -->
+<section class="sobre faixa" id="sobre" aria-labelledby="t-sobre">
+  <div class="miolo grade">
+    <figure class="foto" style="margin:0"><img src="fotos/social.webp" width="606" height="755" alt="Cliente com corte social baixo, sentado na cadeira da barbearia, com paredes pretas e chão de madeira ao fundo" loading="lazy" decoding="async"></figure>
+    <div>
+      <h2 id="t-sobre">Prazer, <span class="ouro">Sérgio Silva</span></h2>
+      <p class="lead">A barbearia abriu em <strong>4 de março de 2021</strong>. O espaço tem paredes pretas, chão de madeira e TV ligada enquanto você espera. O lema da casa: <strong>todo dia é dia de dar um trato no visual!</strong></p>
+      <ul class="fatos">
+        <li><svg class="icone"><use href="#i-insta"/></svg><span>Sérgio no Instagram: <a href="https://www.instagram.com/sergioo_barbeiro/" target="_blank" rel="noopener">@sergioo_barbeiro</a></span></li>
+        <li><svg class="icone"><use href="#i-insta"/></svg><span>Barbearia: <a href="https://www.instagram.com/sergio_barbeariaa/" target="_blank" rel="noopener">@sergio_barbeariaa</a></span></li>
+        <li><svg class="icone"><use href="#i-tesoura"/></svg><span>Do social na 1, 2 ou 3 ao degradê navalhado</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ONDE FICA -->
+<section class="local faixa" id="local" aria-labelledby="t-local">
+  <div class="miolo">
+    <h2 id="t-local">Onde fica</h2>
+    <div class="grade">
+      <div class="info">
+        <div><svg class="icone"><use href="#i-pino"/></svg><div><h3>Endereço</h3><p>Residencial Jussara, Quadra 31, nº 16<br>Santana do Mundaú – AL</p></div></div>
+        <div><svg class="icone"><use href="#i-relogio"/></svg><div><h3>Horário</h3><p>Segunda a sábado: <span class="js-horario">08:00 às 19:00</span>.<br>Domingo: fechado.</p></div></div>
+        <div><svg class="icone"><use href="#i-zap"/></svg><div><h3>WhatsApp</h3><p><a class="js-zap" href="https://wa.me/5582981191713" target="_blank" rel="noopener">(82) 98119-1713</a></p></div></div>
+        <a class="btn btn-linha" id="rota" href="https://maps.app.goo.gl/eEpSFtQ8Jz7a9VWG6" target="_blank" rel="noopener"><svg class="icone"><use href="#i-pino"/></svg>Abrir rota no Google Maps</a>
+      </div>
+      <div class="mapa" id="mapa">
+        <div class="carregar">
+          <button class="btn btn-ouro" id="ver-mapa" type="button">Mostrar mapa</button>
+          <p>O mapa é do Google e só carrega quando você toca, para não enviar nada ao Google sem você querer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PERGUNTAS -->
+<section class="perguntas faixa" aria-labelledby="t-perg">
+  <div class="miolo">
+    <h2 id="t-perg">Perguntas rápidas</h2>
+    <div class="lista">
+      <details><summary>Preciso marcar antes?</summary><p>É o melhor jeito de garantir sua vez. Escolha o horário nesta página ou chame no WhatsApp (82) 98119-1713.</p></details>
+      <details><summary>Quanto custa um degradê?</summary><p>Degradê navalhado: R$ 25,00. Degradê na meio ou na zero: R$ 20,00. A tabela completa está em <a href="#marcar">Preços e horários</a>.</p></details>
+      <details><summary>Quanto tempo dura cada horário?</summary><p>A agenda é de 40 em 40 minutos.</p></details>
+      <details><summary>Abre no domingo?</summary><p>Não. A barbearia abre de segunda a sábado, das 08:00 às 19:00.</p></details>
+      <details><summary>O site guarda meus dados?</summary><p>Não. O site só abre o WhatsApp com a mensagem pronta. Leia a <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <div class="marca"><img src="logo.webp" width="72" height="72" alt="Logo da Sérgio Barbearia" loading="lazy"><p><strong>Sérgio Barbearia</strong>Residencial Jussara, Quadra 31, nº 16<br>Santana do Mundaú – AL</p></div>
+    <nav aria-label="Contatos">
+      <a class="js-zap" href="https://wa.me/5582981191713" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>(82) 98119-1713</a>
+      <a href="https://www.instagram.com/sergio_barbeariaa/" target="_blank" rel="noopener"><svg class="icone"><use href="#i-insta"/></svg>@sergio_barbeariaa</a>
+      <a href="https://www.instagram.com/sergioo_barbeiro/" target="_blank" rel="noopener"><svg class="icone"><use href="#i-insta"/></svg>@sergioo_barbeiro</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+    </nav>
+    <p class="pe">© <span id="ano">2026</span> Sérgio Barbearia. Este site não usa cookies de rastreamento e não guarda seus dados.</p>
+  </div>
+</footer>
+
+<a class="zap js-zap" href="https://wa.me/5582981191713" target="_blank" rel="noopener" aria-label="Chamar a Sérgio Barbearia no WhatsApp"><svg><use href="#i-zap"/></svg></a>
+
+<script>
+{
+/* =========================================================
+   CONFIGURAÇÃO: para mudar preços, horários ou fotos, edite só este bloco.
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "5582981191713",
+  abre: "08:00",            // segunda a sábado
+  fecha: "19:00",
+  intervalo: 40,            // minutos entre um corte e outro (pedido do Sérgio)
+  almoco: ["12:00", "13:30"], // pausa: nenhum horário começa ou termina dentro dela
+  diasNaAgenda: 7,
+  // Datas em que a barbearia não abre (dia/mês). Acrescente feriados ou folgas aqui.
+  fechadoEm: ["25/12", "01/01"],
+  // Tabela de valores (igual à arte oficial). "aPartir: true" mostra "a partir de".
+  servicos: [
+    { nome: "Degradê navalhado",             preco: 25 },
+    { nome: "Degradê na meio ou na zero",    preco: 20 },
+    { nome: "Corte social na 1, 2 ou 3",     preco: 16 },
+    { nome: "Tirar a barba",                 preco: 15 },
+    { nome: "Pezinho",                       preco: 5 },
+    { nome: "Corte na tesoura",              preco: 25 },
+    { nome: "Corte apenas com um pente",     preco: 10 },
+    { nome: "Sobrancelha",                   preco: 3 },
+    { nome: "Listras",                       preco: 3, aPartir: true },
+    { nome: "Degradê barba",                 preco: 15 }
+  ],
+  galeria: [
+    { legenda: "Freestyle",           foto: "fotos/freestyle.webp",     w: 476, h: 640, alt: "Corte com desenho freestyle na lateral, visto de trás" },
+    { legenda: "Degradê",             foto: "fotos/degrade_risco.webp", w: 478, h: 640, alt: "Degradê baixo com risco na lateral, visto de trás" },
+    { legenda: "Mullet",              foto: "fotos/mullet.webp",        w: 478, h: 640, alt: "Mullet com cabelo cacheado e degradê na lateral" },
+    { legenda: "Infantil",            foto: "fotos/infantil.webp",      w: 478, h: 640, alt: "Menino com degradê e risco lateral" },
+    { legenda: "Desenho na máquina",  foto: "fotos/desenho2.webp",      w: 476, h: 642, alt: "Desenho feito na máquina na lateral da cabeça" },
+    { legenda: "Degradê no cacheado", foto: "fotos/cacheado.webp",      w: 478, h: 640, alt: "Cabelo cacheado com degradê e risco atrás da orelha" },
+    { legenda: "Corte social",        foto: "fotos/social.webp",        w: 606, h: 755, alt: "Corte social baixo em cabelo grisalho, visto de lado" },
+    { legenda: "Listras",             foto: "fotos/degrade.webp",       w: 478, h: 640, alt: "Degradê alto com dois riscos na lateral" }
+  ]
+};
+/* ========================================================= */
+
+const SEMANA = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const CURTO = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const min = h => { const [a,b] = h.split(":").map(Number); return a*60 + b; };
+const hhmm = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+const reais = v => "R$ " + v.toFixed(2).replace(".", ",");
+const zap = txt => "https://wa.me/" + CONFIG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
+const somaDias = (d,n) => new Date(d.getTime() + n*864e5);
+const ddmm = d => String(d.getUTCDate()).padStart(2,"0") + "/" + String(d.getUTCMonth()+1).padStart(2,"0");
+
+// Horários gerados automaticamente: de "abre" até "fecha", de 40 em 40 min, pulando o almoço
+const HORARIOS = (() => {
+  const lista = [], [a0, a1] = CONFIG.almoco.map(min), fim = min(CONFIG.fecha);
+  let t = min(CONFIG.abre);
+  while (t + CONFIG.intervalo <= fim){
+    if (t < a1 && t + CONFIG.intervalo > a0) { t = a1; continue; }
+    lista.push(t); t += CONFIG.intervalo;
+  }
+  return lista;
+})();
+
+// Data e hora de Maceió (UTC-3), não importa o fuso do celular
+function agora(){
+  let y, mo, d, h, mi;
+  try {
+    const p = {};
+    new Intl.DateTimeFormat("en-US",{timeZone:"America/Maceio",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"})
+      .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+    y = +p.year; mo = +p.month; d = +p.day; h = +p.hour % 24; mi = +p.minute;
+    if ([y,mo,d,h,mi].some(isNaN)) throw 0;
+  } catch (e) {
+    const t = new Date(Date.now() - 3*3600e3);
+    y = t.getUTCFullYear(); mo = t.getUTCMonth()+1; d = t.getUTCDate(); h = t.getUTCHours(); mi = t.getUTCMinutes();
+  }
+  const data = new Date(Date.UTC(y, mo-1, d));
+  return { data, dow: data.getUTCDay(), min: h*60 + mi, ano: y };
+}
+
+const fechadoDia = d => d.getUTCDay() === 0 || CONFIG.fechadoEm.includes(ddmm(d));
+
+// ---------- Selo de status ----------
+function status(){
+  const a = agora(), el = $("#status"), [a0,a1] = CONFIG.almoco.map(min);
+  const dentro = !fechadoDia(a.data) && a.min >= min(CONFIG.abre) && a.min < min(CONFIG.fecha);
+  const almoco = dentro && a.min >= a0 && a.min < a1;
+  let txt;
+  if (almoco) txt = "Pausa para o almoço, volta às " + CONFIG.almoco[1];
+  else if (dentro) txt = "Aberto agora, até as " + CONFIG.fecha;
+  else if (!fechadoDia(a.data) && a.min < min(CONFIG.abre)) txt = "Fechado, abre hoje às " + CONFIG.abre;
+  else {
+    let n = 1; while (fechadoDia(somaDias(a.data, n)) && n < 30) n++;
+    txt = "Fechado, abre " + (n === 1 ? "amanhã" : SEMANA[somaDias(a.data, n).getUTCDay()]) + " às " + CONFIG.abre;
+  }
+  el.classList.toggle("aberto", dentro && !almoco);
+  el.querySelector("span").textContent = txt;
+}
+
+// ---------- Serviços ----------
+const marcados = new Set();
+$("#valores").innerHTML = CONFIG.servicos.map((s, i) => `
+  <li><button type="button" class="serv" data-i="${i}" aria-pressed="false">
+    <span class="caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+    <span class="nome">${esc(s.nome)}</span>
+    <span class="preco">${s.aPartir ? "<small>a partir de</small>" : ""}${reais(s.preco)}</span>
+  </button></li>`).join("");
+$("#valores").addEventListener("click", e => {
+  const b = e.target.closest(".serv"); if (!b) return;
+  const i = +b.dataset.i;
+  marcados.has(i) ? marcados.delete(i) : marcados.add(i);
+  b.setAttribute("aria-pressed", String(marcados.has(i)));
+  resumo();
+});
+
+// ---------- Agenda ----------
+let diaSel = null, horaSel = null;
+
+function dias(){
+  const a = agora();
+  const ultimo = HORARIOS.length ? HORARIOS[HORARIOS.length-1] : -1;
+  let html = "", primeiro = null;
+  for (let i = 0; i < CONFIG.diasNaAgenda; i++){
+    const d = somaDias(a.data, i), dow = d.getUTCDay(), dom = dow === 0;
+    const feriado = !dom && CONFIG.fechadoEm.includes(ddmm(d));
+    const acabou = i === 0 && a.min >= ultimo;
+    const off = dom || feriado || acabou;
+    if (!off && primeiro === null) primeiro = i;
+    const rot = i === 0 ? "Hoje" : i === 1 ? "Amanhã" : CURTO[dow];
+    const extra = dom ? "Domingo fechado" : feriado ? "Fechado" : acabou ? "Encerrado" : ddmm(d);
+    const label = dom ? "Domingo, " + ddmm(d) + ", fechado" : feriado ? SEMANA[dow] + ", " + ddmm(d) + ", fechado" : SEMANA[dow] + ", " + ddmm(d) + (acabou ? ", sem horários hoje" : "");
+    html += `<button type="button" class="dia" data-i="${i}" aria-pressed="false" aria-label="${esc(label)}"${off ? " disabled" : ""}><small>${rot}</small><strong>${d.getUTCDate()}</strong><span>${extra}</span></button>`;
+  }
+  $("#dias").innerHTML = html;
+  const atual = diaSel === null ? null : $("#dias").querySelector(`[data-i="${diaSel}"]`);
+  if (!atual || atual.disabled) { diaSel = primeiro; horaSel = null; }
+  marcaDia();
+}
+
+function marcaDia(){
+  document.querySelectorAll(".dia").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === diaSel)));
+  horas();
+}
+
+function horas(){
+  const a = agora(), alvo = $("#horas");
+  if (diaSel === null){ alvo.innerHTML = `<p class="vazio">Nenhum dia disponível agora.</p>`; horaSel = null; return resumo(); }
+  alvo.innerHTML = HORARIOS.map(t => {
+    const passou = diaSel === 0 && t <= a.min, h = hhmm(t);
+    return `<button type="button" class="hora" data-h="${h}" aria-pressed="${h === horaSel}"${passou ? " disabled" : ""} aria-label="${h}${passou ? ", já passou" : ""}">${h}</button>`;
+  }).join("");
+  const sel = horaSel && alvo.querySelector(`[data-h="${horaSel}"]`);
+  if (!sel || sel.disabled) horaSel = null;
+  resumo();
+}
+
+function quando(){
+  const d = somaDias(agora().data, diaSel);
+  const nome = SEMANA[d.getUTCDay()] + " (" + ddmm(d) + ")";
+  return (diaSel === 0 ? "hoje, " : diaSel === 1 ? "amanhã, " : "") + nome;
+}
+
+function resumo(){
+  const lista = [...marcados].sort((x,y) => x-y).map(i => CONFIG.servicos[i]);
+  const total = lista.reduce((t, s) => t + s.preco, 0);
+  const aPartir = lista.some(s => s.aPartir);
+  $("#r-serv").textContent = lista.length ? lista.map(s => s.nome).join(", ") : "Nenhum marcado (pode combinar na conversa)";
+  $("#r-total").textContent = lista.length ? (aPartir ? "a partir de " : "") + reais(total) : "R$ 0,00";
+  const btn = $("#quero");
+  if (diaSel === null || !horaSel){
+    $("#r-quando").textContent = diaSel === null ? "Sem dias disponíveis" : "Escolha um horário";
+    $("#falta").textContent = "Escolha um horário para continuar.";
+    btn.setAttribute("aria-disabled","true"); btn.href = zap(); return;
+  }
+  const q = quando();
+  $("#r-quando").textContent = q.charAt(0).toUpperCase() + q.slice(1) + " às " + horaSel;
+  let msg = "Olá, Sérgio! Tem vaga " + q + " às " + horaSel + "?";
+  if (lista.length) msg += " Quero: " + lista.map(s => s.nome).join(", ") + " (total " + (aPartir ? "a partir de " : "") + reais(total) + ").";
+  msg += " Vim pelo site.";
+  btn.href = zap(msg);
+  btn.removeAttribute("aria-disabled");
+  $("#falta").textContent = "A vaga fica garantida quando o Sérgio confirmar.";
+}
+
+$("#dias").addEventListener("click", e => {
+  const b = e.target.closest(".dia"); if (!b || b.disabled) return;
+  diaSel = +b.dataset.i; marcaDia();
+});
+$("#horas").addEventListener("click", e => {
+  const b = e.target.closest(".hora"); if (!b || b.disabled) return;
+  horaSel = b.dataset.h;
+  document.querySelectorAll(".hora").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  resumo();
+});
+$("#dias").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const bs = [...document.querySelectorAll(".dia:not(:disabled)")], i = bs.indexOf(document.activeElement);
+  const n = bs[i + (e.key === "ArrowRight" ? 1 : -1)];
+  if (n){ e.preventDefault(); n.focus(); n.scrollIntoView({block:"nearest", inline:"nearest"}); }
+});
+
+// ---------- Galeria ----------
+$("#mosaico").innerHTML = CONFIG.galeria.map((g, i) => `
+  <figure>
+    <div class="foto"><img src="${esc(g.foto)}" width="${g.w}" height="${g.h}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></div>
+    <figcaption>${esc(g.legenda)}</figcaption>
+  </figure>`).join("");
+
+// ---------- Mapa (só carrega ao tocar) ----------
+$("#ver-mapa").addEventListener("click", () => {
+  $("#mapa").innerHTML = `<iframe title="Mapa com a localização da Sérgio Barbearia no Residencial Jussara, Santana do Mundaú – AL"
+    src="https://maps.google.com/maps?q=-9.1843531,-36.2200901&z=18&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+});
+
+// ---------- Textos fixos ----------
+document.querySelectorAll(".js-horario").forEach(e => e.textContent = CONFIG.abre + " às " + CONFIG.fecha);
+document.querySelectorAll(".js-zap").forEach(a => a.href = zap("Olá, Sérgio! Vim pelo site."));
+$("#ano").textContent = agora().ano;
+
+status(); dias();
+setInterval(() => { status(); dias(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { status(); dias(); } });
+}
+</script>
+</body>
+</html>
