@@ -197,6 +197,9 @@ h2{font:400 clamp(34px,6.4vw,64px)/1.04 var(--titulo);text-wrap:balance}
 .hora{min-height:50px;border-radius:12px;border:1.5px solid var(--linha);background:transparent;color:var(--branco);font:500 18px/1 var(--caixa);letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
 .hora[aria-pressed=true]{background:var(--ouro);color:var(--preto);border-color:transparent}
 .hora:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.hora.ocup{text-decoration:none;opacity:.4;border-style:dashed;display:grid;place-items:center;align-content:center;gap:3px}
+.hora small{font:400 11px/1 var(--texto);letter-spacing:0}
+.conferido{font-size:13px;color:var(--suave);margin:4px 0 0}
 @media(hover:hover){.hora:hover:not(:disabled){border-color:var(--ouro1)}}
 .vazio{grid-column:1/-1;padding:20px;border:1px dashed var(--linha);border-radius:12px;color:var(--suave);text-align:center}
 .pedido{margin-top:28px;padding:22px;border-radius:18px;background:var(--preto);border:1px solid var(--linha)}
@@ -373,6 +376,7 @@ footer .pe{flex-basis:100%;font-size:14px;color:var(--suave);border-top:1px soli
         <div class="dias" id="dias" role="group" aria-label="Escolha o dia"></div>
         <p class="passo"><b>3</b>Horário <span>(40 minutos cada)</span></p>
         <div class="horas" id="horas" role="group" aria-label="Escolha o horário"></div>
+        <p class="conferido" id="conferido" aria-live="polite"></p>
         <div class="pedido" aria-live="polite">
           <dl>
             <dt>Serviços</dt><dd id="r-serv">Nenhum marcado</dd>
@@ -392,7 +396,7 @@ footer .pe{flex-basis:100%;font-size:14px;color:var(--suave);border-top:1px soli
   <div class="miolo">
     <h2 id="t-como">Como a marcação funciona</h2>
     <ol class="passos">
-      <li><b class="ouro">1</b><h3>Você escolhe aqui</h3><p>Serviços, dia e horário. Nada é salvo neste site.</p></li>
+      <li><b class="ouro">1</b><h3>Você escolhe aqui</h3><p>Serviços, dia e horário. Os horários que o Sérgio já fechou aparecem como ocupados. Nada é salvo neste site.</p></li>
       <li><b class="ouro">2</b><h3>O WhatsApp abre pronto</h3><p>A mensagem já vem escrita. Confira e toque em enviar.</p></li>
       <li><b class="ouro">3</b><h3>O Sérgio confirma</h3><p>Ele responde no WhatsApp. Se o horário já estiver ocupado, vocês combinam outro.</p></li>
     </ol>
@@ -501,6 +505,8 @@ const CONFIG = {
   diasNaAgenda: 7,
   // Datas em que a barbearia não abre (dia/mês). Acrescente feriados ou folgas aqui.
   fechadoEm: ["25/12", "01/01"],
+  // Planilha do Google onde o Sérgio marca os horários ocupados (aba "Ocupados": Data, Horário).
+  planilha: "12WSIvS-RWkfFpZOnSd6OqeawDR0IDeJlcID_9vzXwi0",
   // Tabela de valores (igual à arte oficial). "aPartir: true" mostra "a partir de".
   servicos: [
     { nome: "Degradê navalhado",             preco: 25 },
@@ -537,9 +543,53 @@ const reais = v => "R$ " + v.toFixed(2).replace(".", ",");
 const zap = txt => "https://wa.me/" + CONFIG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
 const somaDias = (d,n) => new Date(d.getTime() + n*864e5);
 const ddmm = d => String(d.getUTCDate()).padStart(2,"0") + "/" + String(d.getUTCMonth()+1).padStart(2,"0");
+const dmy = d => ddmm(d) + "/" + d.getUTCFullYear();
+
+// ---------- Horários ocupados (lidos da planilha do Sérgio) ----------
+// OCUP: "dd/mm/aaaa" -> Set de "HH:MM" ("*" = dia todo fechado)
+let OCUP = new Map(), ocupOk = null, ocupHora = "";
+const ocupado = (d, t) => { const s = OCUP.get(dmy(d)); return !!s && (s.has("*") || s.has(hhmm(t))); };
+function linhasCSV(txt){
+  const linhas = [];
+  for (const l of txt.split(/\r?\n/)){
+    if (!l.trim()) continue;
+    const cel = []; let v = "", q = false;
+    for (let i = 0; i < l.length; i++){
+      const c = l[i];
+      if (q){ if (c === '"' && l[i+1] === '"'){ v += '"'; i++; } else if (c === '"') q = false; else v += c; }
+      else if (c === '"') q = true; else if (c === ",") { cel.push(v); v = ""; } else v += c;
+    }
+    cel.push(v); linhas.push(cel);
+  }
+  return linhas;
+}
+async function carregaOcupados(){
+  if (!CONFIG.planilha) return;
+  const url = "https://docs.google.com/spreadsheets/d/" + CONFIG.planilha + "/gviz/tq?tqx=out:csv&sheet=Ocupados&_=" + Date.now();
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+    const resp = await fetch(url, { signal: ctl.signal, cache: "no-store" });
+    clearTimeout(timer);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const mapa = new Map();
+    for (const [data = "", hora = ""] of linhasCSV(await resp.text())){
+      const md = data.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!md) continue;
+      const chave = md[1].padStart(2,"0") + "/" + md[2].padStart(2,"0") + "/" + md[3];
+      const h = hora.trim(), mh = h.match(/^(\d{1,2}):(\d{2})/);
+      const val = /^dia\s*todo$/i.test(h) ? "*" : mh ? mh[1].padStart(2,"0") + ":" + mh[2] : null;
+      if (!val) continue;
+      if (!mapa.has(chave)) mapa.set(chave, new Set());
+      mapa.get(chave).add(val);
+    }
+    OCUP = mapa; ocupOk = true;
+    const a = agora(); ocupHora = hhmm(a.min);
+  } catch (e) { ocupOk = false; }
+  status(); dias();
+}
 
 // Regra do dia: ["abre","fecha"], "combinar" ou null (fechado, inclusive datas de fechadoEm)
-const regra = d => CONFIG.fechadoEm.includes(ddmm(d)) ? null : (CONFIG.semana[d.getUTCDay()] ?? null);
+const regra = d => (CONFIG.fechadoEm.includes(ddmm(d)) || OCUP.get(dmy(d))?.has("*")) ? null : (CONFIG.semana[d.getUTCDay()] ?? null);
 // Horários do dia: de "abre" até "fecha", de 40 em 40 min, pulando o almoço. O corte termina até "fecha".
 function horariosDe(d){
   const r = regra(d); if (!Array.isArray(r)) return [];
@@ -614,12 +664,14 @@ function dias(){
     const d = somaDias(a.data, i), dow = d.getUTCDay(), r = regra(d);
     const fechado = r === null, combinar = r === "combinar";
     const hs = horariosDe(d);
-    const acabou = Array.isArray(r) && (hs.length === 0 || (i === 0 && a.min >= hs[hs.length-1]));
+    const encerrado = Array.isArray(r) && (hs.length === 0 || (i === 0 && a.min >= hs[hs.length-1]));
+    const lotado = Array.isArray(r) && !encerrado && !hs.some(t => !(i === 0 && t <= a.min) && !ocupado(d, t));
+    const acabou = encerrado || lotado;
     const off = fechado || acabou;
     if (!off && !combinar && primeiro === null) primeiro = i;
     const rot = i === 0 ? "Hoje" : i === 1 ? "Amanhã" : CURTO[dow];
-    const extra = fechado ? (dow === 0 ? "Domingo fechado" : "Fechado") : combinar ? "Combinar" : acabou ? "Encerrado" : ddmm(d);
-    const label = SEMANA[dow] + ", " + ddmm(d) + (fechado ? ", fechado" : combinar ? ", só com horário combinado" : acabou ? ", sem horários" : "");
+    const extra = fechado ? (dow === 0 ? "Domingo fechado" : "Fechado") : combinar ? "Combinar" : lotado ? "Lotado" : encerrado ? "Encerrado" : ddmm(d);
+    const label = SEMANA[dow] + ", " + ddmm(d) + (fechado ? ", fechado" : combinar ? ", só com horário combinado" : lotado ? ", todos os horários ocupados" : encerrado ? ", sem horários" : "");
     html += `<button type="button" class="dia" data-i="${i}" aria-pressed="false" aria-label="${esc(label)}"${off ? " disabled" : ""}><small>${rot}</small><strong>${d.getUTCDate()}</strong><span>${extra}</span></button>`;
   }
   $("#dias").innerHTML = html;
@@ -642,9 +694,10 @@ function horas(){
     horaSel = null; return resumo();
   }
   alvo.innerHTML = horariosDe(dSel).map(t => {
-    const passou = diaSel === 0 && t <= a.min, h = hhmm(t);
-    return `<button type="button" class="hora" data-h="${h}" aria-pressed="${h === horaSel}"${passou ? " disabled" : ""} aria-label="${h}${passou ? ", já passou" : ""}">${h}</button>`;
+    const passou = diaSel === 0 && t <= a.min, ocup = !passou && ocupado(dSel, t), h = hhmm(t);
+    return `<button type="button" class="hora${ocup ? " ocup" : ""}" data-h="${h}" aria-pressed="${h === horaSel}"${passou || ocup ? " disabled" : ""} aria-label="${h}${passou ? ", já passou" : ocup ? ", ocupado" : ""}">${h}${ocup ? "<small>ocupado</small>" : ""}</button>`;
   }).join("");
+  $("#conferido").textContent = ocupOk === true ? "Horários ocupados conferidos às " + ocupHora + "." : ocupOk === false ? "Não deu para conferir os horários ocupados agora. O Sérgio confirma pelo WhatsApp." : "Conferindo horários ocupados…";
   const sel = horaSel && alvo.querySelector(`[data-h="${horaSel}"]`);
   if (!sel || sel.disabled) horaSel = null;
   resumo();
@@ -724,9 +777,9 @@ $("#ver-mapa").addEventListener("click", () => {
 document.querySelectorAll(".js-zap").forEach(a => a.href = zap("Olá, Sérgio! Vim pelo site."));
 $("#ano").textContent = agora().ano;
 
-status(); dias();
-setInterval(() => { status(); dias(); }, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { status(); dias(); } });
+status(); dias(); carregaOcupados();
+setInterval(carregaOcupados, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) carregaOcupados(); });
 }
 </script>
 </body>
